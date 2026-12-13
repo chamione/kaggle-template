@@ -10,6 +10,8 @@ cd kaggle-template
 make init    # 创建虚拟环境并安装依赖
 ```
 
+> 克隆后的**第一件事**：重命名项目（`kaggle-template` 只是模板占位名，不会一直叫这个名字），见下方「复用到新比赛」。
+
 ## 目录结构
 
 ```
@@ -107,12 +109,18 @@ make submit     # 提交到 Kaggle
 
 ## 复用到新比赛
 
-1. 复制整个模板目录并重命名。
-2. 修改 `configs/default.yaml` 中的 `competition`、`id_col`、`target_col` 等。
-3. 在 `src/kaggle_template/features.py` 中实现该比赛的特征工程。
-4. 如需新增模型，在 `models.py` 的 `get_model()` 中添加分支。
-5. （可选）重命名包：`src/kaggle_template` → `src/<your_name>`，并同步修改
-   `pyproject.toml` 中的 `[tool.hatch.build.targets.wheel] packages` 与 `Makefile` 里的 `PKG`。
+克隆后的**第一件事是重命名项目**（`kaggle-template` 只是模板占位名，用于具体比赛时应改成对应名称）：
+
+1. 重命名目录：`mv kaggle-template my-competition`，然后 `cd my-competition`
+2. 重命名 Python 包：`mv src/kaggle_template src/my_competition`
+3. 全局替换引用 `kaggle_template` → `my_competition`，涉及：
+   - `pyproject.toml`（`name` 与 `[tool.hatch.build.targets.wheel] packages`）
+   - `Makefile`（`PKG := my_competition`）
+   - `scripts/download_data.py`、`scripts/submit.py`、`tests/test_config.py`（`from kaggle_template...` 的 import）
+4. 修改 `configs/default.yaml` 的 `competition`、`id_col`、`target_col` 等。
+5. 在 `src/my_competition/features.py` 中实现该比赛的特征工程。
+6. 如需新增模型，在 `models.py` 的 `get_model()` 中添加分支。
+7. 包名变更后重新同步：`make init`
 
 ## 说明
 
