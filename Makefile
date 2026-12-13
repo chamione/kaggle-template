@@ -7,6 +7,8 @@ PY           := uv run
 PKG          := kaggle_template
 # 比赛名称 (留空则使用 configs/default.yaml 的 competition; 可临时覆盖: make data COMPETITION=titanic)
 COMPETITION  ?=
+# 新项目名 (make init NAME=my-competition 时自动重命名整个项目)
+NAME         ?=
 
 .DEFAULT_GOAL := help
 
@@ -16,7 +18,8 @@ help: ## 显示帮助信息
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
 
-init: ## 创建虚拟环境并安装全部依赖 (uv sync)
+init: ## 创建虚拟环境并安装依赖 (可选: make init NAME=项目名)
+	$(if $(NAME),$(PY) python scripts/rename_project.py $(NAME),)
 	uv sync --all-groups
 
 data: ## 下载比赛数据到 data/raw (kagglehub, 公开比赛无需凭据)
