@@ -1,0 +1,38 @@
+# 比赛名称 (用于数据下载与提交, 例如: titanic)
+competition: ""
+
+# 随机种子
+random_seed: 42
+
+# 路径配置 (相对于项目根目录)
+paths:
+  raw: data/raw
+  processed: data/processed
+  submission: data/submission
+  models: models
+
+# 数据配置
+data:
+  train_file: train.csv
+  test_file: test.csv
+  id_col: id              # 提交文件 ID 列名 (测试集无该列时按 1..N 生成)
+  target_col: target      # 训练集目标列名
+  # submit_target_col: xxx  # 可选: 提交文件目标列名 (默认同 target_col)
+
+# 模型配置
+model:
+  name: lightgbm      # 可选: lightgbm / xgboost / catboost / random_forest
+  params:             # 参数与所选模型对应 (切换模型时需调整)
+    n_estimators: 1000
+    learning_rate: 0.05
+    num_leaves: 31
+    colsample_bytree: 0.8
+    subsample: 0.8
+    subsample_freq: 1
+    random_state: 42
+    n_jobs: -1
+    verbose: -1
+
+# 训练配置
+training:
+  n_folds: 5
