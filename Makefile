@@ -18,9 +18,8 @@ help: ## 显示帮助信息
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
 
-init: ## 创建虚拟环境并安装依赖 (可选: make init NAME=项目名)
-	$(if $(NAME),$(PY) python scripts/rename_project.py $(NAME),)
-	uv sync --all-groups
+init: ## 根据当前目录命名项目、移除模板远端并安装依赖
+	python init.py $(if $(NAME),"$(NAME)",)
 
 data: ## 下载比赛数据到 data/raw (kagglehub, 公开比赛无需凭据)
 	$(PY) python scripts/download_data.py $(if $(COMPETITION),-c $(COMPETITION),)

@@ -1,16 +1,24 @@
-# Kaggle 模板 (uv + Makefile)
+# template-kaggle
 
-一个结构清晰、可快速复用的 Kaggle 比赛模板。使用 [uv](https://docs.astral.sh/uv/) 管理 Python 依赖和虚拟环境，使用 `Makefile` 统一常用任务。
+需要 Git、Python 3.11+ 和 uv。进入已命名的空目录，执行以下命令。末尾的点表示当前目录。
 
-## 克隆到本地
+~~~bash
+git clone https://github.com/chamione/template-kaggle.git .
+make init
+~~~
 
-```bash
-git clone https://github.com/chamione/kaggle-template.git
-cd kaggle-template
-make init    # 创建虚拟环境并安装依赖
-```
+没有 Make 时运行 `python init.py`。初始化会移除指向本模板的 GitHub 远端，保留本地提交历史。
+用 `git remote -v` 检查。普通 clone 完成后仍有关联，请先初始化再提交。
 
-> 克隆后的**第一件事**：重命名项目，一键执行 `make init NAME=我的项目名`，见下方「复用到新比赛」。
+如果本机已存有模板，可以直接在空目录执行以下命令，使用模板最新本地提交创建独立仓库。
+
+~~~powershell
+python E:/kaggle2612/template-kaggle/init.py
+~~~
+
+文件夹 `1213digit-recognizer` 对应项目 `1213digit-recognizer` 和包 `src/_1213digit_recognizer`。
+项目名转为小写，连续分隔符转成连字符。纯中文目录可指定 `make init NAME=titanic`。
+比赛标识请在 `configs/default.yaml` 单独填写。维护模板本身时使用 `uv sync --all-groups`。
 
 ## 目录结构
 
@@ -49,7 +57,7 @@ kaggle_template/
 make init
 ```
 
-等价于执行 `uv sync --all-groups`，会在**当前文件夹**创建 `.venv` 虚拟环境并安装依赖。
+初始化脚本最后执行 `uv sync --all-groups`，会在**当前文件夹**创建 `.venv` 虚拟环境并安装依赖。
 
 ### 2. 配置比赛
 
@@ -96,7 +104,7 @@ make submit     # 提交到 Kaggle
 
 | 命令           | 说明                                     |
 | -------------- | ---------------------------------------- |
-| `make init`    | 创建虚拟环境并安装全部依赖               |
+| `make init`    | 初始化项目并安装依赖                     |
 | `make data`    | 下载比赛数据到 `data/raw`                |
 | `make train`   | 训练模型（CV + 全量）                    |
 | `make predict` | 生成提交文件                             |
@@ -106,22 +114,6 @@ make submit     # 提交到 Kaggle
 | `make lint`    | 静态检查（ruff）                         |
 | `make test`    | 运行测试（pytest）                       |
 | `make clean`   | 清理缓存                                 |
-
-## 复用到新比赛
-
-克隆后的**第一件事是重命名项目**（`kaggle-template` 只是模板占位名）。一键完成：
-
-```bash
-make init NAME=my-competition
-```
-
-`NAME` 作为新项目名，脚本会自动完成：重命名 `src/kaggle_template` 包目录、更新 `pyproject.toml` / `Makefile` / `scripts` / `tests` 中的全部引用，然后 `uv sync` 重装依赖。
-
-之后：
-1. （可选）重命名顶层目录：`mv kaggle-template my-competition && cd my-competition`
-2. 修改 `configs/default.yaml` 的 `competition`、`id_col`、`target_col` 等。
-3. 在 `src/my_competition/features.py` 中实现该比赛的特征工程。
-4. 如需新增模型，在 `models.py` 的 `get_model()` 中添加分支。
 
 ## 说明
 
